@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+</head>
+<body>
+
+<!-- 🔐 LOGIN CHECK -->
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    alert("Please login first!");
+    window.location.replace("login.html");
+}
+</script>
+
+<h1>EEE Projects</h1>
+
+<!-- 🛒 CART BUTTON -->
+<a href="cart.html">
+    <button>Go to Cart</button>
+</a>
+
+<div id="products"></div>
+
+<br>
+<button onclick="logout()">Logout</button>
+
+<script>
+// 🔥 FETCH PRODUCTS
+fetch("http://localhost:3000/projects")
+.then(res => res.json())
+.then(data => {
+    let div = document.getElementById("products");
+
+    data.forEach(p => {
+        div.innerHTML += `
+            <div style="border:1px solid black; padding:10px; margin:10px; width:200px;">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <img src="/uploads/${p.image}" width="150">
+                <br><br>
+                <button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+            </div>
+        `;
+    });
+});
+
+// 🛒 ADD TO CART FUNCTION
+
+function addToCart(product){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existingProduct = cart.find(item => item.id === product.id);
+
+    if(existingProduct){
+        existingProduct.quantity += 1;
+    } else {
+        product.quantity = 1;
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product.name + " added to cart");
+}
+
+
+// 🔓 LOGOUT
+function logout(){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

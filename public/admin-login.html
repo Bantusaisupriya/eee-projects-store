@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+</head>
+<body>
+
+<h2>Admin Login</h2>
+
+<form id="adminForm">
+    <input type="text" id="username" placeholder="Username" required><br><br>
+    <input type="password" id="password" placeholder="Password" required><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+<script>
+document.getElementById("adminForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    // 🔥 simple admin check
+    if(username === "admin" && password === "1234"){
+        localStorage.setItem("adminLoggedIn", "true");
+        alert("Admin Login Successful");
+        window.location.href = "admin-dashboard.html";
+    } else {
+        alert("Invalid Admin Credentials");
+    }
+});
+</script>
+
+</body>
+</html>

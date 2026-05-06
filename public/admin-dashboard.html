@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h1>Admin Dashboard</h1>
+
+<a href="add-project.html">
+    <button>Add New Project</button>
+</a>
+
+<a href="admin-orders.html">
+    <button>View Orders</button>
+</a>
+
+<a href="index.html">
+    <button>Home</button>
+</a>
+
+<button onclick="logoutAdmin()">Logout</button>
+<br><br>
+
+<div id="projectList"></div>
+
+<script>
+fetch("/projects")
+.then(res => res.json())
+.then(projects => {
+    let output = "";
+
+    projects.forEach(p => {
+        output += `
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+                <img src="/uploads/${p.image}" width="150"><br>
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <p>${p.description}</p>
+                <button onclick="deleteProject(${p.id})">Delete</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("projectList").innerHTML = output;
+});
+
+function deleteProject(id){
+    if(confirm("Are you sure you want to delete?")){
+        fetch("/delete-project/" + id, {
+            method: "DELETE"
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.status === "success"){
+                alert("Deleted successfully");
+                location.reload();
+            } else {
+                alert("Error deleting");
+            }
+        });
+    }
+}
+function logoutAdmin(){
+    localStorage.removeItem("admin");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Project</title>
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("admin") !== "true"){
+    alert("Admin login required");
+    window.location.href = "admin.html";
+}
+</script>
+
+<h2>Add New Project</h2>
+
+
+
+<form id="projectForm" enctype="multipart/form-data">
+    <input type="text" id="name" placeholder="Project Name" required><br><br>
+    <input type="number" id="price" placeholder="Price" required><br><br>
+    <input type="file" id="image" name="image" required><br><br>
+    <textarea id="description" placeholder="Description"></textarea><br><br>
+
+    <button type="submit">Add Project</button>
+</form>
+
+<script>
+document.getElementById("projectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData();
+
+    formData.append("name", document.getElementById("name").value);
+    formData.append("price", document.getElementById("price").value);
+    formData.append("description", document.getElementById("description").value);
+    formData.append("image", document.getElementById("image").files[0]);
+
+    fetch("/add-project", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+
+        if(data.status === "success"){
+            alert("Project added successfully");
+window.location.href = "admin-dashboard.html";
+            document.getElementById("projectForm").reset();
+        } else {
+            alert("Error adding project");
+        }
+    })
+    .catch(err => {
+        console.log("Upload Error:", err);
+        alert("Upload failed");
+    });
+});
+</script>
+
+</body>
+</html>

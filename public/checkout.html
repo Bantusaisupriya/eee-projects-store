@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+
+<h1>Checkout</h1>
+
+<div id="orderSummary"></div>
+
+<h2>Delivery Details</h2>
+
+<form id="checkoutForm">
+    <input type="text" id="customerName" placeholder="Full Name" required><br><br>
+    <input type="text" id="mobile" placeholder="Mobile Number" required><br><br>
+    <textarea id="address" placeholder="Delivery Address" required></textarea><br><br>
+
+    <button type="submit">Place Order</button>
+</form>
+
+<br>
+
+<a href="cart.html">
+    <button type="button">Back to Cart</button>
+</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+let summaryDiv = document.getElementById("orderSummary");
+
+if(cart.length === 0){
+    summaryDiv.innerHTML = "<h3>Your cart is empty</h3>";
+    document.getElementById("checkoutForm").style.display = "none";
+} else {
+    let output = "<h2>Order Summary</h2>";
+
+    cart.forEach(item => {
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        output += `
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+                <h3>${item.name}</h3>
+                <p>Price: ₹${item.price}</p>
+                <p>Quantity: ${item.quantity}</p>
+                <p>Subtotal: ₹${subtotal}</p>
+            </div>
+        `;
+    });
+
+    output += `<h2>Total Amount: ₹${total}</h2>`;
+    summaryDiv.innerHTML = output;
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let orderData = {
+        name: document.getElementById("customerName").value,
+        mobile: document.getElementById("mobile").value,
+        address: document.getElementById("address").value,
+        cart: cart,
+        total: total
+    };
+
+    fetch("/place-order", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(orderData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            alert("Order placed successfully!");
+            localStorage.removeItem("cart");
+            window.location.href = "products.html";
+        } else {
+            alert("Error placing order");
+        }
+    })
+    .catch(err => {
+        console.log("Order Error:", err);
+        alert("Server error. Order not placed.");
+    });
+});
+</script>
+
+</body>
+</html>

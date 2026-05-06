@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EEE Projects Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">YS EEE Projects</div>
+
+    <a href="register.html">
+        <button class="register-btn">Register</button>
+    </a>
+</div>
+
+<div class="hero">
+
+    <div class="left">
+        <h1>E-Commerce Website for EEE Projects</h1>
+
+        <a href="login.html">
+            <button class="login-btn">Login</button>
+        </a>
+
+        <a href="admin-login.html">
+    <button>Admin Login</button>
+</a> 
+        
+    </div>
+
+    <div class="right">
+        <div class="slider">
+            <img src="https://www.alloywire.com/wp-content/uploads/2021/03/Electrics-and-Electronics@72dpi.jpg" class="slide">
+            <img src="https://5.imimg.com/data5/LK/EN/GLADMIN-24491011/electrical-design-and-layout-service.png" class="slide">
+            <img src="https://www.mtu.edu/globalcampus/5-power-electrical-engineering-trends/images/lightbulb2-banner1200.jpg" class="slide">
+        </div>
+    </div>
+
+</div>
+
+<script>
+function goToProducts(){
+    if(localStorage.getItem("loggedIn") === "true"){
+        window.location.href = "http://127.0.0.1:5500/products.html";
+    } else {
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+}
+</script>
+
+</body>
+</html>

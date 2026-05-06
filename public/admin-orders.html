@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+</head>
+<body>
+
+<h1>Admin Orders</h1>
+
+<a href="admin-dashboard.html">
+    <button>Back to Dashboard</button>
+</a>
+
+<a href="index.html">
+    <button>Home</button>
+</a>
+<br><br>
+
+<div id="ordersList"></div>
+
+<script>
+fetch("/orders")
+.then(res => res.json())
+.then(orders => {
+    let div = document.getElementById("ordersList");
+
+    if(orders.length === 0){
+        div.innerHTML = "<h3>No orders yet</h3>";
+        return;
+    }
+
+    orders.forEach(order => {
+        let items = JSON.parse(order.items);
+
+        let itemDetails = "";
+
+        items.forEach(item => {
+            itemDetails += `
+                <li>
+                    ${item.name} - ₹${item.price} × ${item.quantity}
+                </li>
+            `;
+        });
+
+        div.innerHTML += `
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+                <h3>Order ID: ${order.id}</h3>
+                <p><b>Name:</b> ${order.customer_name}</p>
+                <p><b>Mobile:</b> ${order.mobile}</p>
+                <p><b>Address:</b> ${order.address}</p>
+
+                <h4>Items:</h4>
+                <ul>
+                    ${itemDetails}
+                </ul>
+
+                <h3>Total: ₹${order.total}</h3>
+            </div>
+        `;
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<div id="cartItems"></div>
+
+<h2 id="total"></h2>
+
+<!-- 🛒 CHECKOUT BUTTON -->
+<a href="checkout.html">
+    <button>Proceed to Checkout</button>
+</a>
+
+<br><br>
+
+<a href="products.html">
+    <button>Back to Products</button>
+</a>
+<script>
+function displayCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartDiv = document.getElementById("cartItems");
+    let total = 0;
+
+    cartDiv.innerHTML = "";
+
+    if(cart.length === 0){
+        cartDiv.innerHTML = "<h3>Your cart is empty</h3>";
+        document.getElementById("total").innerText = "Total: ₹0";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        cartDiv.innerHTML += `
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+                <img src="/uploads/${item.image}" width="120"><br>
+                <h3>${item.name}</h3>
+                <p>Price: ₹${item.price}</p>
+
+                <button onclick="decreaseQty(${index})">-</button>
+                <span> Quantity: ${item.quantity} </span>
+                <button onclick="increaseQty(${index})">+</button>
+
+                <p>Subtotal: ₹${subtotal}</p>
+
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+function increaseQty(index){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart[index].quantity += 1;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function decreaseQty(index){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart[index].quantity > 1){
+        cart[index].quantity -= 1;
+    } else {
+        cart.splice(index, 1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function removeItem(index){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+displayCart();
+</script>
+
+</body>
+</html>
